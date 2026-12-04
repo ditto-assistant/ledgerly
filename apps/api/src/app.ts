@@ -248,7 +248,7 @@ app.openapi(
           quantity: 1,
           price_data: {
             currency: invoice.currency.toLowerCase(),
-            unit_amount: invoice.totalCents,
+            unit_amount: invoice.amountDueCents,
             product_data: { name: `Invoice ${invoice.number}` },
           },
         },
@@ -324,7 +324,7 @@ app.post("/api/invoices/:id/reminders/draft", async (c) => {
     clientName: invoice.client.name,
     contactName: (await db.query.clients.findFirst({ where: eq(clients.id, invoice.client.id) }))?.contactName ?? null,
     invoiceNumber: invoice.number,
-    amount: formatCents(invoice.totalCents, invoice.currency),
+    amount: formatCents(invoice.amountDueCents, invoice.currency),
     dueDate: invoice.dueDate,
     daysOverdue: Math.max(0, daysBetween(invoice.dueDate, today)),
     tone: body.data.tone,

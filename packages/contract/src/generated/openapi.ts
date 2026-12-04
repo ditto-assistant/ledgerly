@@ -280,8 +280,8 @@ export interface components {
              * @description Calendar date, YYYY-MM-DD
              */
             dueDate: string;
-            /** @description Amount in minor units (cents) */
-            totalCents: number;
+            /** @description Amount due on the invoice, in cents (the sum of its line items) */
+            amountDueCents: number;
             /** Format: date-time */
             sentAt: string | null;
             /** Format: date-time */
@@ -317,8 +317,8 @@ export interface components {
              * @description Calendar date, YYYY-MM-DD
              */
             dueDate: string;
-            /** @description Amount in minor units (cents) */
-            totalCents: number;
+            /** @description Amount due on the invoice, in cents (the sum of its line items) */
+            amountDueCents: number;
             /** Format: date-time */
             sentAt: string | null;
             /** Format: date-time */

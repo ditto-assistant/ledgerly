@@ -10,9 +10,9 @@ const csvCell = (v: string | number | null) => {
 export async function GET() {
   try {
     const { invoices } = await (await serverApi()).invoices.list("all");
-    const header = ["number", "client", "client_email", "status", "issue_date", "due_date", "total", "paid_at"];
+    const header = ["number", "client", "client_email", "status", "issue_date", "due_date", "amount_due", "paid_at"];
     const lines = invoices.map((i) =>
-      [i.number, i.client.name, i.client.email, i.status, i.issueDate, i.dueDate, (i.totalCents / 100).toFixed(2), i.paidAt]
+      [i.number, i.client.name, i.client.email, i.status, i.issueDate, i.dueDate, (i.amountDueCents / 100).toFixed(2), i.paidAt]
         .map(csvCell)
         .join(","),
     );

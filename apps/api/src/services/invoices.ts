@@ -48,7 +48,7 @@ export function toSummary(row: InvoiceRow, client: ClientRow): InvoiceSummary {
     currency: row.currency,
     issueDate: row.issueDate,
     dueDate: row.dueDate,
-    totalCents: row.totalCents,
+    amountDueCents: row.totalCents,
     sentAt: iso(row.sentAt),
     paidAt: iso(row.paidAt),
     createdAt: row.createdAt.toISOString(),
