@@ -1,0 +1,20 @@
+{
+  "features": {
+    "revenue-dashboard": {
+      "defaultValue": false,
+      "rules": [
+        {
+          "id": "beta-testers",
+          "condition": { "betaTester": true },
+          "force": true
+        }
+      ]
+    },
+    "ai-reminders": {
+      "defaultValue": true
+    },
+    "bulk-invoicing": {
+      "defaultValue": true
+    }
+  }
+}

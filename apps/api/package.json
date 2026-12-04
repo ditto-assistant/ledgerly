@@ -1,0 +1,36 @@
+{
+  "name": "@ledgerly/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false src/index.ts",
+    "start": "tsx src/index.ts",
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "openapi": "tsx scripts/write-openapi.ts && openapi-typescript ../../packages/contract/openapi.json -o ../../packages/contract/src/generated/openapi.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "tsx scripts/migrate.ts --reset && tsx scripts/seed.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "@hono/zod-openapi": "1.6.4",
+    "@ledgerly/contract": "workspace:*",
+    "better-auth": "1.7.29",
+    "drizzle-orm": "0.45.4",
+    "hono": "4.13.23",
+    "postgres": "3.4.10",
+    "stripe": "23.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "drizzle-kit": "0.31.11",
+    "openapi-typescript": "7.13.0",
+    "tsx": "4.23.15",
+    "vitest": "5.1.2"
+  }
+}

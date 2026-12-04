@@ -1,0 +1,20 @@
+# Local Postgres for Ledgerly. Development credentials only; never reuse them.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ledgerly
+      POSTGRES_PASSWORD: ledgerly
+      POSTGRES_DB: ledgerly
+    ports:
+      - "5432:5432"
+    volumes:
+      - ledgerly-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ledgerly -d ledgerly"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  ledgerly-pg:

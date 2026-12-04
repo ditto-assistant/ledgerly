@@ -1,0 +1,21 @@
+{
+  "name": "@ledgerly/contract",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ledgerly API contract: Zod schemas, server event types, and the generated OpenAPI spec and types.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./openapi.json": "./openapi.json"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "5.1.2"
+  }
+}
