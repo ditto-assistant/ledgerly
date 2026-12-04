@@ -1094,6 +1094,17 @@ export interface operations {
                         method: "stripe" | "manual";
                         /** Format: date-time */
                         receivedAt: string;
+                    } | {
+                        /** @enum {string} */
+                        type: "invoice.sent";
+                        /** Format: uuid */
+                        invoiceId: string;
+                        invoiceNumber: string;
+                        clientName: string;
+                        /** @description Amount in minor units (cents) */
+                        amountCents: number;
+                        /** Format: date-time */
+                        sentAt: string;
                     };
                 };
             };

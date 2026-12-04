@@ -9,6 +9,7 @@ import type {
   InvoiceSummary,
   LineItemInput,
   Payment,
+  InvoiceSentEvent,
   RevenueReport,
 } from "@ledgerly/contract";
 import { and, asc, desc, eq, gte, inArray, lt, ne, sql } from "drizzle-orm";
@@ -156,8 +157,10 @@ export function invoiceService(deps: ServiceDeps) {
     throw new ConflictError("Could not allocate a unique invoice number");
   }
 
-  async function markSent(tx: Db, ownerId: string, row: InvoiceRow, client: ClientRow): Promise<void> {
-    await tx.update(invoices).set({ status: "sent", sentAt: now() }).where(eq(invoices.id, row.id));
+  /** Marks a row sent and returns the event to publish once the transaction commits. */
+  async function markSent(tx: Db, ownerId: string, row: InvoiceRow, client: ClientRow): Promise<InvoiceSentEvent> {
+    const sentAt = now();
+    await tx.update(invoices).set({ status: "sent", sentAt }).where(eq(invoices.id, row.id));
     await tx.insert(emailOutbox).values({
       ownerId,
       invoiceId: row.id,
@@ -166,6 +169,18 @@ export function invoiceService(deps: ServiceDeps) {
       subject: `Invoice ${row.number} (${formatCents(row.totalCents, row.currency)})`,
       body: `Invoice ${row.number} for ${formatCents(row.totalCents, row.currency)} is due on ${row.dueDate}.`,
     });
+    return {
+      type: "invoice.sent",
+      invoiceId: row.id,
+      invoiceNumber: row.number,
+      clientName: client.name,
+      amountCents: row.totalCents,
+      sentAt: sentAt.toISOString(),
+    };
+  }
+
+  function publishSent(ownerId: string, events: InvoiceSentEvent[]) {
+    for (const event of events) eventBus.publish(ownerId, event);
   }
 
   async function ownedClient(tx: Db, ownerId: string, clientId: string): Promise<ClientRow> {
@@ -177,31 +192,34 @@ export function invoiceService(deps: ServiceDeps) {
   }
 
   async function create(ownerId: string, input: CreateInvoiceInput): Promise<Invoice> {
-    const id = await db.transaction(async (tx) => {
+    const { id, sent } = await db.transaction(async (tx) => {
       const client = await ownedClient(tx as unknown as Db, ownerId, input.clientId);
       const row = await insertInvoice(tx as unknown as Db, ownerId, client.id, input);
-      if (input.send) await markSent(tx as unknown as Db, ownerId, row, client);
-      return row.id;
+      const sent = input.send ? [await markSent(tx as unknown as Db, ownerId, row, client)] : [];
+      return { id: row.id, sent };
     });
+    publishSent(ownerId, sent);
     return get(ownerId, id);
   }
 
   async function send(ownerId: string, id: string): Promise<Invoice> {
-    await db.transaction(async (tx) => {
+    const sent = await db.transaction(async (tx) => {
       const row = await tx.query.invoices.findFirst({
         where: and(eq(invoices.id, id), eq(invoices.ownerId, ownerId)),
         with: { client: true },
       });
       if (!row) throw new NotFoundError("Invoice not found");
       if (row.status !== "draft") throw new ConflictError(`Invoice is already ${row.status}`);
-      await markSent(tx as unknown as Db, ownerId, row, row.client);
+      return markSent(tx as unknown as Db, ownerId, row, row.client);
     });
+    publishSent(ownerId, [sent]);
     return get(ownerId, id);
   }
 
   async function bulkCreate(ownerId: string, input: BulkInvoiceInput): Promise<BulkInvoiceResult> {
-    return db.transaction(async (txRaw) => {
+    const { result, sent } = await db.transaction(async (txRaw) => {
       const tx = txRaw as unknown as Db;
+      const sent: InvoiceSentEvent[] = [];
       const emails = [...new Set(input.rows.map((r) => r.clientEmail.toLowerCase()))];
       const existing = await tx
         .select()
@@ -227,11 +245,13 @@ export function invoiceService(deps: ServiceDeps) {
           dueDate: row.dueDate,
           items: [{ description: row.description, quantity: 1, unitPriceCents: row.amountCents }],
         });
-        if (input.send ?? true) await markSent(tx, ownerId, invoice, client);
+        if (input.send ?? true) sent.push(await markSent(tx, ownerId, invoice, client));
         created.push({ row: index + 1, id: invoice.id, number: invoice.number });
       }
-      return { invoicesCreated: created.length, clientsCreated, invoices: created };
+      return { result: { invoicesCreated: created.length, clientsCreated, invoices: created }, sent };
     });
+    publishSent(ownerId, sent);
+    return result;
   }
 
   /** Records a payment, then fans out the "payment received" event and Slack alert. */
