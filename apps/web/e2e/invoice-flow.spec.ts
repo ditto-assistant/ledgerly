@@ -46,6 +46,8 @@ test("stream an AI reminder for an overdue invoice and send it", async ({ page }
   await page.getByRole("link", { name: "Overdue", exact: true }).click();
   await page.locator("tbody a").first().click();
   await expect(page.getByText(/Overdue by \d+ days?/).first()).toBeVisible();
+  // Beta flag late-fees is on for the demo account.
+  await expect(page.getByRole("region", { name: /Late fee/ })).toContainText("1.5% per month overdue");
 
   await page.getByLabel("Tone").selectOption("firm");
   await page.getByRole("button", { name: "Draft reminder with AI" }).click();
