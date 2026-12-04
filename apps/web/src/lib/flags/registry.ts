@@ -24,6 +24,11 @@ export const FLAGS = {
     audience: "public",
     description: "Bulk-invoice clients from a CSV file.",
   },
+  "late-fees": {
+    default: false,
+    audience: "beta",
+    description: "Suggested late fee on overdue invoices.",
+  },
 } as const satisfies Record<string, { default: boolean; audience: "public" | "beta" | "internal"; description: string }>;
 
 export type FlagKey = keyof typeof FLAGS;
