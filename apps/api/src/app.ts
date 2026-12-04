@@ -6,6 +6,7 @@ import {
   CheckoutResult,
   Client,
   ClientList,
+  ClientStatement,
   CreateClientInput,
   CreateInvoiceInput,
   DraftReminderInput,
@@ -150,6 +151,20 @@ app.openapi(
       .returning();
     return c.json(toClient(row!), 201);
   },
+);
+
+app.openapi(
+  createRoute({
+    method: "get",
+    path: "/api/clients/{id}/statement",
+    operationId: "getClientStatement",
+    tags: ["clients"],
+    security,
+    description: "Account statement for one client: open invoices, outstanding and paid totals, last payment.",
+    request: { params: IdParam },
+    responses: { 200: json(ClientStatement, "The statement"), 401: errors[401], 404: errors[404] },
+  }),
+  async (c) => c.json(await invoicesSvc.statement(c.var.user.id, c.req.valid("param").id), 200),
 );
 
 // --- Invoices --------------------------------------------------------------------
