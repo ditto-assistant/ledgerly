@@ -117,41 +117,50 @@
           "avatarColor"
         ]
       },
-      "InvoiceList": {
+      "ClientStatement": {
         "type": "object",
         "properties": {
-          "invoices": {
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "openInvoices": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/InvoiceSummary"
             }
           },
-          "totals": {
-            "type": "object",
-            "properties": {
-              "outstandingCents": {
-                "type": "integer",
-                "description": "Amount in minor units (cents)"
-              },
-              "overdueCents": {
-                "type": "integer",
-                "description": "Amount in minor units (cents)"
-              },
-              "paidLast30DaysCents": {
-                "type": "integer",
-                "description": "Amount in minor units (cents)"
-              }
-            },
-            "required": [
-              "outstandingCents",
-              "overdueCents",
-              "paidLast30DaysCents"
-            ]
+          "outstandingCents": {
+            "type": "integer",
+            "description": "Amount in minor units (cents)"
+          },
+          "overdueCents": {
+            "type": "integer",
+            "description": "Amount in minor units (cents)"
+          },
+          "paidCents": {
+            "type": "integer",
+            "description": "Amount in minor units (cents)"
+          },
+          "invoiceCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastPaymentAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
           }
         },
         "required": [
-          "invoices",
-          "totals"
+          "client",
+          "openInvoices",
+          "outstandingCents",
+          "overdueCents",
+          "paidCents",
+          "invoiceCount",
+          "lastPaymentAt"
         ]
       },
       "InvoiceSummary": {
@@ -256,6 +265,43 @@
           "name",
           "email",
           "avatarColor"
+        ]
+      },
+      "InvoiceList": {
+        "type": "object",
+        "properties": {
+          "invoices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoiceSummary"
+            }
+          },
+          "totals": {
+            "type": "object",
+            "properties": {
+              "outstandingCents": {
+                "type": "integer",
+                "description": "Amount in minor units (cents)"
+              },
+              "overdueCents": {
+                "type": "integer",
+                "description": "Amount in minor units (cents)"
+              },
+              "paidLast30DaysCents": {
+                "type": "integer",
+                "description": "Amount in minor units (cents)"
+              }
+            },
+            "required": [
+              "outstandingCents",
+              "overdueCents",
+              "paidLast30DaysCents"
+            ]
+          }
+        },
+        "required": [
+          "invoices",
+          "totals"
         ]
       },
       "Invoice": {
@@ -857,6 +903,63 @@
           },
           "401": {
             "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/clients/{id}/statement": {
+      "get": {
+        "operationId": "getClientStatement",
+        "tags": [
+          "clients"
+        ],
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "description": "Account statement for one client: open invoices, outstanding and paid totals, last payment.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The statement",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientStatement"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
             "content": {
               "application/json": {
                 "schema": {
