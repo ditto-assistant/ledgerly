@@ -10,6 +10,7 @@ import { evaluateFlags, flagAttributes } from "@/lib/flags/evaluate";
 import { formatCents, formatDate } from "@/lib/format";
 import { sendInvoiceAction } from "./actions";
 import { GetPaid } from "./get-paid";
+import { InvoiceActions } from "./invoice-actions";
 import { ReminderDrafter } from "./reminder-drafter";
 
 export const metadata: Metadata = { title: "Invoice" };
@@ -52,9 +53,16 @@ export default async function InvoicePage({
             </p>
           </div>
         </div>
-        <div className="text-right">
-          <p className="text-3xl font-semibold tabular-nums">{formatCents(invoice.totalCents, invoice.currency)}</p>
-          <DueLabel status={invoice.status} dueDate={invoice.dueDate} />
+        <div className="flex items-start gap-6">
+          <div className="text-right">
+            <p className="text-3xl font-semibold tabular-nums">{formatCents(invoice.totalCents, invoice.currency)}</p>
+            <DueLabel status={invoice.status} dueDate={invoice.dueDate} />
+          </div>
+          <InvoiceActions
+            number={invoice.number}
+            canSend={invoice.status === "draft"}
+            sendAction={sendInvoiceAction.bind(null, invoice.id)}
+          />
         </div>
       </header>
 
@@ -101,10 +109,10 @@ export default async function InvoicePage({
           </dl>
 
           {invoice.status === "draft" ? (
-            <form action={sendInvoiceAction.bind(null, invoice.id)} className="card p-4">
-              <p className="mb-3 text-sm text-stone-600">This invoice is a draft. Sending emails it to {invoice.client.email}.</p>
-              <button className="btn-primary w-full">Send invoice</button>
-            </form>
+            <p className="card p-4 text-sm text-stone-600">
+              This invoice is a draft. Use <span className="font-medium">Actions → Send invoice</span> to email it to{" "}
+              {invoice.client.email}.
+            </p>
           ) : null}
 
           {invoice.status === "sent" ? <GetPaid invoiceId={invoice.id} stripeConfigured={integrations.stripe.configured} /> : null}
