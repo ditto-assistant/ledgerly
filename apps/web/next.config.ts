@@ -20,4 +20,16 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+// Ditto simulator build (`pnpm sim:build`): the app on fictional fixtures,
+// with no API, database or network. Loaded only when DITTO_SIMULATOR=1, so
+// a normal build never resolves .ditto/simulator. See .ditto/simulator/SIMULATOR.md.
+async function nextConfig(): Promise<NextConfig> {
+  if (process.env.DITTO_SIMULATOR !== "1") return config;
+  const { withDittoSimulator } = await import("@ledgerly/simulator/next");
+  return withDittoSimulator(
+    { ...config, transpilePackages: [...(config.transpilePackages ?? []), "@ledgerly/simulator"] },
+    { repoRoot: fileURLToPath(new URL("../..", import.meta.url)), clientEntry: "@ledgerly/simulator/client" },
+  );
+}
+
+export default nextConfig;

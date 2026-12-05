@@ -1,0 +1,34 @@
+{
+  "detect": {
+    "ok": true,
+    "seconds": 1
+  },
+  "surface": {
+    "ok": true,
+    "seconds": 1
+  },
+  "fixtures": {
+    "ok": true,
+    "seconds": 1
+  },
+  "pii": {
+    "ok": true,
+    "seconds": 1
+  },
+  "build": {
+    "ok": true,
+    "seconds": 2
+  },
+  "coverage": {
+    "ok": true,
+    "seconds": 16
+  },
+  "determinism": {
+    "ok": true,
+    "seconds": 25
+  },
+  "prod-clean": {
+    "ok": true,
+    "seconds": 3
+  }
+}

@@ -9,7 +9,10 @@
     "start": "next start --port 3000",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "sim:build": "DITTO_SIMULATOR=1 next build",
+    "sim:start": "DITTO_SIMULATOR=1 next start",
+    "sim:dev": "DITTO_SIMULATOR=1 next dev --port 3100"
   },
   "dependencies": {
     "@growthbook/growthbook": "2.2.0",
@@ -23,6 +26,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@ledgerly/simulator": "workspace:*",
     "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.11",

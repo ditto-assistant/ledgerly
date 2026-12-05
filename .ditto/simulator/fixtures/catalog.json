@@ -1,0 +1,18 @@
+{
+  "$comment": "Word lists for the generated large-account scenario. Invented names only.",
+  "prefixes": ["Alder", "Birchway", "Cobble", "Driftwood", "Elmstead", "Fallow", "Gladstone", "Heron", "Ironbark", "Juniper", "Kettle", "Linden", "Mossy", "Northwind", "Oakhaven", "Pebble", "Quill", "Rowan", "Saltmarsh", "Thistle", "Umber", "Vesper", "Willow", "Yarrow"],
+  "suffixes": ["Bakery", "Books", "Cycles", "Dental", "Florals", "Gallery", "Studio", "Supply Co.", "Theatre", "Veterinary", "Woodworks", "Yoga", "Cafe", "Climbing", "Ferments", "Outfitters"],
+  "contacts": ["Avery Lund", "Bea Castellano", "Cyrus Pell", "Dina Marlow", "Emeka Stroud", "Fenna Doyle", "Gus Halloran", "Hana Whitfield", "Ivo Brennan", "Jessa Corwin", "Kofi Lindell", "Lia Montague", "Milo Ashdown", "Noor Faraday", "Otto Grayling", "Pia Renshaw"],
+  "work": [
+    ["Brand identity refresh", 1, 420000],
+    ["Website design, 3 templates", 1, 360000],
+    ["Packaging illustrations", 6, 45000],
+    ["Design retainer (monthly)", 1, 250000],
+    ["Signage layout", 2, 80000],
+    ["Social media kit", 1, 95000],
+    ["Menu redesign", 1, 120000],
+    ["Photography art direction (day)", 2, 110000],
+    ["Annual report layout (pages)", 24, 8500],
+    ["Logo variations", 3, 30000]
+  ]
+}

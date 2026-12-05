@@ -1,0 +1,12 @@
+{
+  "$comment": "The signed-in owner and their studio: the app's own fictional demo account (shown on the sign-in page). The flag registry puts @fernhollow.example.com accounts in the beta.",
+  "business": "Fernhollow Studio",
+  "owner": {
+    "key": "owner",
+    "name": "Ines Calloway",
+    "email": "ines@fernhollow.example.com",
+    "password": "ledgerly-demo",
+    "createdDaysAgo": 240
+  },
+  "currency": "USD"
+}

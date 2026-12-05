@@ -1,0 +1,19 @@
+[
+  {
+    "find": "apps/web/src/lib/api/server.ts",
+    "replacement": ".ditto/simulator/seams/server-api.ts",
+    "reason": "Server components, server actions and the CSV route handler build their API client here. The replacement keeps the real client (openapi-fetch + Zod) and swaps only its fetch for the in-process simulator router. Turbopack aliases by import specifier, so both specifiers that reach this file are listed (lib/auth/server.ts imports it relatively); the build gate fails if the real transport is still bundled.",
+    "specifiers": [
+      "@/lib/api/server",
+      "../api/server"
+    ]
+  },
+  {
+    "find": "apps/web/src/lib/flags/evaluate.ts",
+    "specifiers": [
+      "@/lib/flags/evaluate"
+    ],
+    "replacement": ".ditto/simulator/seams/flags.ts",
+    "reason": "Keeps the real GrowthBook evaluation and adds the world's registry-only overrides. Every importer uses this specifier, so the seam can still import the real module by path."
+  }
+]

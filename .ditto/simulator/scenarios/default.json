@@ -1,0 +1,11 @@
+{
+  "description": "Fernhollow Studio with 8 clients and 22 invoices: drafts, invoices due soon, three overdue, and six months of paid history. The owner is in the beta, so the revenue dashboard shows.",
+  "user": "owner",
+  "data": "fixtures",
+  "integrations": {
+    "stripe": { "configured": true },
+    "slack": { "configured": true },
+    "llm": { "provider": "openai-compatible", "model": "reminder-writer-mini" }
+  },
+  "flags": {}
+}

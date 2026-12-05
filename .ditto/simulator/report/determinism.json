@@ -1,0 +1,658 @@
+{
+  "viewport": {
+    "width": 1600,
+    "height": 900
+  },
+  "clock": "2026-03-10T09:30:00-05:00",
+  "seed": 118,
+  "routes": [
+    {
+      "scenario": "default",
+      "route": "/invoices",
+      "slug": "invoices",
+      "dom": [
+        "b20777173804e18b",
+        "b20777173804e18b"
+      ],
+      "phash": [
+        "81808080808083c2",
+        "81808080808083c2"
+      ],
+      "pixels": [
+        "02ba5a63b43d31d1",
+        "02ba5a63b43d31d1"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/invoices?status=overdue",
+      "slug": "invoices-overdue",
+      "dom": [
+        "0f14fb0e6f016830",
+        "0f14fb0e6f016830"
+      ],
+      "phash": [
+        "8180808080808080",
+        "8180808080808080"
+      ],
+      "pixels": [
+        "c81835cb53e4835d",
+        "c81835cb53e4835d"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/invoices/new",
+      "slug": "invoice-new",
+      "dom": [
+        "3415c6262dd95b73",
+        "3415c6262dd95b73"
+      ],
+      "phash": [
+        "80c0848484808080",
+        "80c0848484808080"
+      ],
+      "pixels": [
+        "0565f761a26e504d",
+        "0565f761a26e504d"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/invoices/bulk",
+      "slug": "invoice-bulk",
+      "dom": [
+        "9dffed07083326ac",
+        "9dffed07083326ac"
+      ],
+      "phash": [
+        "80b8808080808080",
+        "80b8808080808080"
+      ],
+      "pixels": [
+        "fd3c84b81ddf9c69",
+        "fd3c84b81ddf9c69"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/clients",
+      "slug": "clients",
+      "dom": [
+        "d63d65676c807dd3",
+        "d63d65676c807dd3"
+      ],
+      "phash": [
+        "80c0808082828080",
+        "80c0808082828080"
+      ],
+      "pixels": [
+        "884f985d10ef8203",
+        "884f985d10ef8203"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/reports/revenue",
+      "slug": "revenue",
+      "dom": [
+        "4c3f995b97f1b8dc",
+        "4c3f995b97f1b8dc"
+      ],
+      "phash": [
+        "8000808888d08080",
+        "8000808888d08080"
+      ],
+      "pixels": [
+        "7c8a0803231cb798",
+        "7c8a0803231cb798"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/settings",
+      "slug": "settings",
+      "dom": [
+        "c14204d6ca5ace58",
+        "c14204d6ca5ace58"
+      ],
+      "phash": [
+        "8084848084848080",
+        "8084848084848080"
+      ],
+      "pixels": [
+        "f2d6deb80a1ac56c",
+        "f2d6deb80a1ac56c"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/invoices/166d4e9f-197d-4988-9359-4479af66bc74",
+      "slug": "invoice-overdue",
+      "dom": [
+        "5b6e665b141375ff",
+        "5b6e665b141375ff"
+      ],
+      "phash": [
+        "8082828880808080",
+        "8082828880808080"
+      ],
+      "pixels": [
+        "72876500975270f3",
+        "72876500975270f3"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/invoices/71f1f829-0ef6-4265-b00a-f45a15d60f6f",
+      "slug": "invoice-draft",
+      "dom": [
+        "94659202a2f5cec6",
+        "94659202a2f5cec6"
+      ],
+      "phash": [
+        "8082888880808080",
+        "8082888880808080"
+      ],
+      "pixels": [
+        "82705ee6abe3c2ac",
+        "82705ee6abe3c2ac"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/invoices/3c198fde-2fba-4bc4-b7e0-8b440017ab5e",
+      "slug": "invoice-due-soon",
+      "dom": [
+        "c2e9e5a91c2c93bf",
+        "c2e9e5a91c2c93bf"
+      ],
+      "phash": [
+        "8082828880828080",
+        "8082828880828080"
+      ],
+      "pixels": [
+        "bf27268bb1fac182",
+        "bf27268bb1fac182"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/invoices/e0f80cdc-a9ae-4955-a343-fd57deceb5d0",
+      "slug": "invoice-paid",
+      "dom": [
+        "6c0caf11c6b8881a",
+        "6c0caf11c6b8881a"
+      ],
+      "phash": [
+        "8082868080808080",
+        "8082868080808080"
+      ],
+      "pixels": [
+        "b692676f4c4432d9",
+        "b692676f4c4432d9"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "default",
+      "route": "/sign-in",
+      "slug": "sign-in",
+      "dom": [
+        "cad581188df10848",
+        "cad581188df10848"
+      ],
+      "phash": [
+        "0000000404200000",
+        "0000000404200000"
+      ],
+      "pixels": [
+        "761069108ad48c6f",
+        "761069108ad48c6f"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "empty",
+      "route": "/invoices",
+      "slug": "invoices",
+      "dom": [
+        "50562ac120fb7264",
+        "50562ac120fb7264"
+      ],
+      "phash": [
+        "8180808080808080",
+        "8180808080808080"
+      ],
+      "pixels": [
+        "a0782baed838607b",
+        "a0782baed838607b"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "empty",
+      "route": "/invoices?status=overdue",
+      "slug": "invoices-overdue",
+      "dom": [
+        "822ee5baa7d5e50b",
+        "822ee5baa7d5e50b"
+      ],
+      "phash": [
+        "8180808080808080",
+        "8180808080808080"
+      ],
+      "pixels": [
+        "990f8d0636f3d2b4",
+        "990f8d0636f3d2b4"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "empty",
+      "route": "/invoices/new",
+      "slug": "invoice-new",
+      "dom": [
+        "2804d4c98c6bdd98",
+        "2804d4c98c6bdd98"
+      ],
+      "phash": [
+        "8090808080808080",
+        "8090808080808080"
+      ],
+      "pixels": [
+        "2437d4928c4fd4dc",
+        "2437d4928c4fd4dc"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "empty",
+      "route": "/invoices/bulk",
+      "slug": "invoice-bulk",
+      "dom": [
+        "9dffed07083326ac",
+        "9dffed07083326ac"
+      ],
+      "phash": [
+        "80b8808080808080",
+        "80b8808080808080"
+      ],
+      "pixels": [
+        "fd3c84b81ddf9c69",
+        "fd3c84b81ddf9c69"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "empty",
+      "route": "/clients",
+      "slug": "clients",
+      "dom": [
+        "a862b2c38829931d",
+        "a862b2c38829931d"
+      ],
+      "phash": [
+        "8080808082808080",
+        "8080808082808080"
+      ],
+      "pixels": [
+        "0ff4438a8274f23e",
+        "0ff4438a8274f23e"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "empty",
+      "route": "/reports/revenue",
+      "slug": "revenue",
+      "dom": [
+        "a313208c91e5d47e",
+        "a313208c91e5d47e"
+      ],
+      "phash": [
+        "8000808080808080",
+        "8000808080808080"
+      ],
+      "pixels": [
+        "1f166cb95d3646c0",
+        "1f166cb95d3646c0"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "empty",
+      "route": "/settings",
+      "slug": "settings",
+      "dom": [
+        "c14204d6ca5ace58",
+        "c14204d6ca5ace58"
+      ],
+      "phash": [
+        "8084848084848080",
+        "8084848084848080"
+      ],
+      "pixels": [
+        "f2d6deb80a1ac56c",
+        "f2d6deb80a1ac56c"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "new-user",
+      "route": "/invoices",
+      "slug": "invoices",
+      "dom": [
+        "f9a764bda922552f",
+        "f9a764bda922552f"
+      ],
+      "phash": [
+        "8180808080808080",
+        "8180808080808080"
+      ],
+      "pixels": [
+        "a314a7e95a92e255",
+        "a314a7e95a92e255"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "new-user",
+      "route": "/invoices?status=overdue",
+      "slug": "invoices-overdue",
+      "dom": [
+        "8750f3c3cb38a2d4",
+        "8750f3c3cb38a2d4"
+      ],
+      "phash": [
+        "8180808080808080",
+        "8180808080808080"
+      ],
+      "pixels": [
+        "e46138af41bc2402",
+        "e46138af41bc2402"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "new-user",
+      "route": "/invoices/new",
+      "slug": "invoice-new",
+      "dom": [
+        "61a69d927b5ccd97",
+        "61a69d927b5ccd97"
+      ],
+      "phash": [
+        "8090808080808080",
+        "8090808080808080"
+      ],
+      "pixels": [
+        "36776cb701fde1f0",
+        "36776cb701fde1f0"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "new-user",
+      "route": "/invoices/bulk",
+      "slug": "invoice-bulk",
+      "dom": [
+        "d2fad1da94aa38ec",
+        "d2fad1da94aa38ec"
+      ],
+      "phash": [
+        "80b8808080808080",
+        "80b8808080808080"
+      ],
+      "pixels": [
+        "1cc7f318f5e1fbd9",
+        "1cc7f318f5e1fbd9"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "new-user",
+      "route": "/clients",
+      "slug": "clients",
+      "dom": [
+        "398be158f4c0c660",
+        "398be158f4c0c660"
+      ],
+      "phash": [
+        "8080808082808080",
+        "8080808082808080"
+      ],
+      "pixels": [
+        "ce5e5a60217cae8e",
+        "ce5e5a60217cae8e"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "new-user",
+      "route": "/reports/revenue",
+      "slug": "revenue",
+      "dom": [
+        "fb645eb2e3c66218",
+        "fb645eb2e3c66218"
+      ],
+      "phash": [
+        "8880808080808080",
+        "8880808080808080"
+      ],
+      "pixels": [
+        "2922d538f41cb6a4",
+        "2922d538f41cb6a4"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "new-user",
+      "route": "/settings",
+      "slug": "settings",
+      "dom": [
+        "296ef68af232683a",
+        "296ef68af232683a"
+      ],
+      "phash": [
+        "8004848084848080",
+        "8004848084848080"
+      ],
+      "pixels": [
+        "fbe5cd0f79cc0abd",
+        "fbe5cd0f79cc0abd"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/invoices",
+      "slug": "invoices",
+      "dom": [
+        "cf5345b0321ae23a",
+        "cf5345b0321ae23a"
+      ],
+      "phash": [
+        "818080808080c1a2",
+        "818080808080c1a2"
+      ],
+      "pixels": [
+        "9df3bd9d8fefdcbc",
+        "9df3bd9d8fefdcbc"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/invoices?status=overdue",
+      "slug": "invoices-overdue",
+      "dom": [
+        "dc39997847802673",
+        "dc39997847802673"
+      ],
+      "phash": [
+        "818080808080c380",
+        "818080808080c380"
+      ],
+      "pixels": [
+        "358860fee1607945",
+        "358860fee1607945"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/invoices/new",
+      "slug": "invoice-new",
+      "dom": [
+        "724373821345a8c3",
+        "724373821345a8c3"
+      ],
+      "phash": [
+        "80c0848484808080",
+        "80c0848484808080"
+      ],
+      "pixels": [
+        "30bfdc7c57640f7b",
+        "30bfdc7c57640f7b"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/invoices/bulk",
+      "slug": "invoice-bulk",
+      "dom": [
+        "9dffed07083326ac",
+        "9dffed07083326ac"
+      ],
+      "phash": [
+        "80b8808080808080",
+        "80b8808080808080"
+      ],
+      "pixels": [
+        "fd3c84b81ddf9c69",
+        "fd3c84b81ddf9c69"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/clients",
+      "slug": "clients",
+      "dom": [
+        "9b3c5d65889ab0eb",
+        "9b3c5d65889ab0eb"
+      ],
+      "phash": [
+        "80a08080828282c2",
+        "80a08080828282c2"
+      ],
+      "pixels": [
+        "74ec0f9e72fdf384",
+        "74ec0f9e72fdf384"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/reports/revenue",
+      "slug": "revenue",
+      "dom": [
+        "ca936fb5c2d941c7",
+        "ca936fb5c2d941c7"
+      ],
+      "phash": [
+        "800080d0d0d08080",
+        "800080d0d0d08080"
+      ],
+      "pixels": [
+        "0fb1c7ebacb5ca02",
+        "0fb1c7ebacb5ca02"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/settings",
+      "slug": "settings",
+      "dom": [
+        "c14204d6ca5ace58",
+        "c14204d6ca5ace58"
+      ],
+      "phash": [
+        "8084848084848080",
+        "8084848084848080"
+      ],
+      "pixels": [
+        "f2d6deb80a1ac56c",
+        "f2d6deb80a1ac56c"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/invoices/f8e0f60a-31e8-4508-a232-5507e80203bb",
+      "slug": "invoice-overdue",
+      "dom": [
+        "e2d67ffe45dd9556",
+        "e2d67ffe45dd9556"
+      ],
+      "phash": [
+        "8082828880808080",
+        "8082828880808080"
+      ],
+      "pixels": [
+        "e9cf5c6f43ec74b1",
+        "e9cf5c6f43ec74b1"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/invoices/0ab8e277-fb70-4ea2-9121-cc4f36886e79",
+      "slug": "invoice-draft",
+      "dom": [
+        "254139590a8cf6f4",
+        "254139590a8cf6f4"
+      ],
+      "phash": [
+        "8082888880808080",
+        "8082888880808080"
+      ],
+      "pixels": [
+        "a53810393a00d12f",
+        "a53810393a00d12f"
+      ],
+      "ok": true
+    },
+    {
+      "scenario": "large-account",
+      "route": "/invoices/1fcbe15d-ee35-4924-8a7b-768d7f4d6e0a",
+      "slug": "invoice-paid",
+      "dom": [
+        "95df1868a91e9573",
+        "95df1868a91e9573"
+      ],
+      "phash": [
+        "8082868080808080",
+        "8082868080808080"
+      ],
+      "pixels": [
+        "897b1f968a3cdb5a",
+        "897b1f968a3cdb5a"
+      ],
+      "ok": true
+    }
+  ]
+}
