@@ -1,0 +1,102 @@
+# The simulator-bootstrap plan. The Ditto Code job that dispatch.js starts
+# reads this file and runs the steps in order (see RUNBOOK.md).
+#
+# This is not a workflow file: `heyditto repo apply` reads only
+# .ditto/workflows/*.toml, never this subdirectory.
+#
+#   kind = "script"   run the gate command(s) named in `gates` exactly as
+#                     written in [simulator.gates] of .ditto/config.toml. When a
+#                     gate has no command yet, write it first so that it meets
+#                     `contract`, add it to [simulator.gates], then run it.
+#   kind = "agentic"  do the work described in `prompt` (a file next to this
+#                     one) with the job's frontier model.
+#
+# Every step writes its output under .ditto/simulator/ and the report under
+# .ditto/simulator/report/.
+version = 1
+pr_title = "feat: add Ditto simulator"
+
+[repair]
+# Mirrors [policy.repair] max_attempts in .ditto/config.toml when that is set.
+max_attempts = 3
+
+[[steps]]
+id = "detect"
+name = "Detect the stack"
+kind = "script"
+gates = ["detect"]
+output = ".ditto/simulator/report/detect.json"
+contract = """
+Read package.json files, the lockfile, the bundler or framework config, the
+route tree and the API client. Record: framework and render mode (SPA, SSR,
+static export), package manager, the API client module and how it is built
+(OpenAPI client, tRPC, GraphQL codegen, hand-written fetch), the auth SDK or
+auth seam, the flag system and its registry, realtime transports (SSE,
+WebSocket, Pusher), clock and randomness sources, and third-party SDKs that
+run in the browser. JSON, sorted keys, no timestamps."""
+
+[[steps]]
+id = "surface"
+name = "Extract the request surface"
+kind = "script"
+gates = ["surface"]
+output = ".ditto/simulator/report/surface.json"
+contract = """
+Statically list every (method, path, response schema) that reaches the API
+client seam, every raw fetch, EventSource and WebSocket, and which source
+file and function issues it. Prefer the TypeScript compiler API, or the
+OpenAPI document when the client is generated from one. Deterministic order."""
+
+[[steps]]
+id = "seams"
+name = "Plan seams"
+kind = "agentic"
+prompt = "prompts/03-plan-seams.md"
+output = ".ditto/simulator/seams.json"
+
+[[steps]]
+id = "world"
+name = "Synthesize the world"
+kind = "agentic"
+prompt = "prompts/04-synthesize-world.md"
+gates = ["fixtures", "pii"]
+output = ".ditto/simulator/fixtures/, .ditto/simulator/scenarios/"
+
+[[steps]]
+id = "handlers"
+name = "Generate handlers"
+kind = "agentic"
+prompt = "prompts/05-generate-handlers.md"
+output = ".ditto/simulator/routes/, .ditto/simulator/streams/"
+
+[[steps]]
+id = "probe"
+name = "Build and probe"
+kind = "script"
+gates = ["build", "coverage", "determinism", "pii", "prod-clean"]
+output = ".ditto/simulator/report/"
+contract = """
+build: the [simulator] build command. coverage: every surface operation is
+backed by a route, or listed in coverage-allowlist.json with a reason; a
+runtime crawl of every route and scenario records zero unhandled requests and
+zero requests outside [simulator.policy] allow_hosts. determinism: render
+every route twice in fresh browser contexts and compare a DOM hash and a
+perceptual screenshot hash. pii: the fixture lint (RUNBOOK.md). prod-clean:
+the production build contains no simulator code."""
+
+[[steps]]
+id = "repair"
+name = "Repair loop"
+kind = "agentic"
+prompt = "prompts/07-repair.md"
+gates = ["build", "coverage", "determinism", "pii", "prod-clean"]
+
+[[steps]]
+id = "pr"
+name = "Open the pull request"
+kind = "script"
+template = "pr-body.md"
+contract = """
+Commit on a new branch and open one pull request titled pr_title. The body
+follows pr-body.md: the route screenshot grid, the coverage table, the
+allowlist with reasons, the seam diff and the gate results."""

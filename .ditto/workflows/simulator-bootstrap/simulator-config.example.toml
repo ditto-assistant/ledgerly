@@ -1,0 +1,36 @@
+# Example [simulator] table for .ditto/config.toml. Copy it and adjust.
+
+[simulator]
+version = 1
+kind = "web-spa"                       # web-spa | web-ssr | expo | electron
+build = "pnpm build --mode simulator"
+serve = "pnpm vite preview --mode simulator --port {port} --strictPort"
+ready = "/__ditto_sim/health"          # 200 once fixtures are loaded
+viewport = { width = 1600, height = 900 }
+seams = "simulator/seams.json"         # relative to .ditto/
+flags = { source = "src/flags.ts", export = "FLAGS" }
+fixtures_schema = "openapi:api/openapi.yaml"   # or "zod:src/api/schemas.ts"
+scenarios = ["default", "empty", "new-user", "large-account"]
+
+[simulator.determinism]
+clock = "2026-03-10T09:30:00-05:00"
+timezone = "America/Chicago"
+locale = "en-US"
+seed = 118
+fonts = "bundled"
+
+[simulator.policy]
+network = "deny"
+allow_hosts = []
+fixture_pii = "fictional-only"
+
+[simulator.gates]
+# One command per gate in plan.toml. The bootstrap writes any that are missing.
+detect = "node .ditto/simulator/scripts/detect.mjs"
+surface = "node .ditto/simulator/scripts/surface.mjs"
+fixtures = "node .ditto/simulator/scripts/fixtures.mjs"
+pii = "node .ditto/simulator/scripts/pii.mjs"
+build = "pnpm build --mode simulator"
+coverage = "node .ditto/simulator/scripts/coverage.mjs"
+determinism = "node .ditto/simulator/scripts/determinism.mjs"
+prod-clean = "node .ditto/simulator/scripts/prod-clean.mjs"
