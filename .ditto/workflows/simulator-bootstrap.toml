@@ -1,0 +1,25 @@
+# Simulator bootstrap: generates a deterministic app simulator for this repo
+# under .ditto/simulator/ and opens a pull request with its gate report.
+#
+# Applied with `heyditto repo apply` (or `heyditto workflows apply`). Manual
+# only: start it with `heyditto workflows run simulator-bootstrap`.
+#
+# The one step dispatches a single Ditto Code job. The job runs the eight-step
+# plan in simulator-bootstrap/plan.toml in a sandboxed checkout, following
+# simulator-bootstrap/RUNBOOK.md, so every step shares one working tree.
+name = "Simulator bootstrap"
+slug = "simulator-bootstrap"
+description = "Generate a deterministic Ditto simulator for this repository and open a PR with its gate report."
+
+[schedule]
+manual = true
+
+[[steps]]
+key = "dispatch"
+name = "Generate the simulator in Ditto Code"
+kind = "script"
+script_file = "workflows/simulator-bootstrap/dispatch.js"
+allowed_tools = ["execute_agent_job"]
+# The person starts this workflow by hand, which is the approval to run it.
+auto_approve_tools = ["execute_agent_job"]
+timeout_seconds = 120
