@@ -1,0 +1,8 @@
+{
+  "$comment": "A scripted run of live payments for demos: emit('payments-live') pays these open invoices one after another, each through the same path as a confirmed Stripe Checkout, so the totals, the list and the 'Payment received' toasts update live.",
+  "frames": [
+    { "afterMs": 1200, "invoice": "i16", "method": "stripe" },
+    { "afterMs": 2600, "invoice": "i15", "method": "stripe" },
+    { "afterMs": 2600, "invoice": "i19", "method": "manual" }
+  ]
+}

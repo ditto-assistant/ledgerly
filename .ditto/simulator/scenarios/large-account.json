@@ -1,0 +1,6 @@
+{
+  "description": "A busy studio: 48 clients and 420 invoices over 24 months, generated from the seed when the world is created (nothing large is committed).",
+  "extends": "default",
+  "data": "generated",
+  "generate": { "clients": 48, "invoices": 420, "months": 24 }
+}

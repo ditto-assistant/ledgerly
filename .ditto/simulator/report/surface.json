@@ -1,0 +1,154 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/auth/get-session",
+    "operationId": null,
+    "source": "client",
+    "calledByClient": true,
+    "response": "better-auth"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/sign-in/email",
+    "operationId": null,
+    "source": "client",
+    "calledByClient": true,
+    "response": "better-auth"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/sign-out",
+    "operationId": null,
+    "source": "client",
+    "calledByClient": true,
+    "response": "better-auth"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/sign-up/email",
+    "operationId": null,
+    "source": "client",
+    "calledByClient": true,
+    "response": "better-auth"
+  },
+  {
+    "method": "GET",
+    "path": "/api/clients",
+    "operationId": "listClients",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "ClientList"
+  },
+  {
+    "method": "POST",
+    "path": "/api/clients",
+    "operationId": "createClient",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "Client"
+  },
+  {
+    "method": "GET",
+    "path": "/api/events",
+    "operationId": "streamEvents",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": null
+  },
+  {
+    "method": "GET",
+    "path": "/api/integrations",
+    "operationId": "getIntegrations",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "Integrations"
+  },
+  {
+    "method": "GET",
+    "path": "/api/invoices",
+    "operationId": "listInvoices",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "InvoiceList"
+  },
+  {
+    "method": "POST",
+    "path": "/api/invoices",
+    "operationId": "createInvoice",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "Invoice"
+  },
+  {
+    "method": "GET",
+    "path": "/api/invoices/{id}",
+    "operationId": "getInvoice",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "Invoice"
+  },
+  {
+    "method": "POST",
+    "path": "/api/invoices/{id}/checkout",
+    "operationId": "createCheckout",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "CheckoutResult"
+  },
+  {
+    "method": "POST",
+    "path": "/api/invoices/{id}/payments",
+    "operationId": "recordPayment",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "Payment"
+  },
+  {
+    "method": "POST",
+    "path": "/api/invoices/{id}/reminders",
+    "operationId": "sendReminder",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "Reminder"
+  },
+  {
+    "method": "POST",
+    "path": "/api/invoices/{id}/reminders/draft",
+    "operationId": "draftReminder",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": null
+  },
+  {
+    "method": "POST",
+    "path": "/api/invoices/{id}/send",
+    "operationId": "sendInvoice",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "Invoice"
+  },
+  {
+    "method": "POST",
+    "path": "/api/invoices/bulk",
+    "operationId": "bulkCreateInvoices",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "BulkInvoiceResult"
+  },
+  {
+    "method": "GET",
+    "path": "/api/reports/revenue",
+    "operationId": "getRevenueReport",
+    "source": "openapi",
+    "calledByClient": true,
+    "response": "RevenueReport"
+  },
+  {
+    "method": "POST",
+    "path": "/api/webhooks/stripe",
+    "operationId": "stripeWebhook",
+    "source": "openapi",
+    "calledByClient": false,
+    "response": null
+  }
+]

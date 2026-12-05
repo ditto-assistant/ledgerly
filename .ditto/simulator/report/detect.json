@@ -1,0 +1,62 @@
+{
+  "apiClient": {
+    "kind": "openapi-fetch + hand-written fetch",
+    "module": "apps/web/src/lib/api/client.ts",
+    "transports": [
+      "apps/web/src/lib/api/server.ts",
+      "apps/web/src/lib/api/browser.ts"
+    ],
+    "validation": "zod (@ledgerly/contract)",
+    "lintEnforced": true
+  },
+  "auth": {
+    "kind": "better-auth (server)",
+    "seam": "apps/web/src/lib/auth/{server.ts,session.tsx}",
+    "viaApiSeam": true
+  },
+  "clock": [
+    "apps/web/src/components/use-now.ts",
+    "apps/web/src/lib/dates.ts"
+  ],
+  "flags": {
+    "system": "growthbook",
+    "version": "2.2.0",
+    "registry": "apps/web/src/lib/flags/registry.ts",
+    "payload": "apps/web/flags/features.json"
+  },
+  "framework": {
+    "name": "next",
+    "version": "16.5.0",
+    "router": "app",
+    "rendering": "ssr+client",
+    "bundler": "turbopack"
+  },
+  "openapi": "packages/contract/openapi.json",
+  "packageManager": "pnpm",
+  "randomness": [
+    "apps/web/src/lib/random.ts (Math.random)"
+  ],
+  "realtime": [
+    {
+      "kind": "sse",
+      "path": "/api/events",
+      "consumer": "apps/web/src/components/payment-toasts.tsx"
+    },
+    {
+      "kind": "sse-over-fetch",
+      "path": "/api/invoices/{id}/reminders/draft",
+      "consumer": "apps/web/src/app/(app)/invoices/[id]/reminder-drafter.tsx"
+    }
+  ],
+  "thirdParty": {
+    "browser": [
+      "stripe checkout (redirect URL only)"
+    ],
+    "serverOnly": [
+      "stripe",
+      "slack webhook",
+      "llm"
+    ]
+  },
+  "lockfile": "pnpm-lock.yaml"
+}

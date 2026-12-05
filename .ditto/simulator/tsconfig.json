@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node"],
+    "paths": { "@/*": ["../../apps/web/src/*"] }
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", "report"]
+}

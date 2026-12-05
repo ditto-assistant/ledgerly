@@ -1,6 +1,8 @@
 packages:
   - apps/*
   - packages/*
+  # Ditto simulator (simulator build only; see .ditto/simulator/SIMULATOR.md)
+  - .ditto/simulator
 
 onlyBuiltDependencies:
   - esbuild

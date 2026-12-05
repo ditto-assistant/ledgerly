@@ -1,0 +1,16 @@
+{
+  "$comment": "Scripted LLM reply for POST /api/invoices/{id}/reminders/draft (tone friendly). Placeholders are filled from the invoice; tokens arrive word by word at the seeded cadence. The first line is the subject, as the real provider prompt asks for.",
+  "cadence": { "firstTokenMs": 450, "tokenMs": 38, "jitterMs": 34 },
+  "lines": [
+    "Subject: Quick reminder: invoice {{invoiceNumber}} for {{amount}}",
+    "",
+    "{{greeting}}",
+    "",
+    "I hope the week is treating you well. I wanted to follow up on invoice {{invoiceNumber}} for {{amount}}, which was due on {{dueDateLong}}{{overduePhrase}}.",
+    "",
+    "If it is already on its way, thank you, and please ignore this note. If anything about the invoice needs a second look, just reply here and I will sort it out. You can pay online in a couple of clicks with the link on the invoice.",
+    "",
+    "Thanks so much,",
+    "{{senderName}}"
+  ]
+}
