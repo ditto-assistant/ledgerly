@@ -158,7 +158,7 @@ try {
     await settle(page);
     await expect(page.getByTestId("events-status")).toHaveAttribute("data-connected", "true");
     await page.getByRole("button", { name: "Pay with Stripe Checkout" }).click();
-    await page.waitForURL(/__ditto_sim\/checkout\//);
+    await page.waitForURL(/__ditto_sim\/render\/stripe-checkout/);
     await page.getByRole("button", { name: /^Pay \$900\.00$/ }).click();
     await page.waitForURL(/checkout=success/);
     await settle(page);
