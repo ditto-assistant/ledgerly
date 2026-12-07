@@ -59,6 +59,11 @@ interface Host {
 const G = globalThis as typeof globalThis & { __dittoSimHost?: Host };
 const realNow = () => performance.now();
 
+/** A same-origin path for a redirect, else "/". "//host" and "/\\host" are protocol-relative. */
+export function safeRedirectPath(to: string): string {
+  return to.startsWith("/") && !to.startsWith("//") && !to.startsWith("/\\") ? to : "/";
+}
+
 export function readConfig(): SimConfig {
   const raw = process.env.NEXT_PUBLIC_DITTO_SIM_CONFIG;
   if (!raw) throw new Error("[ditto-sim] NEXT_PUBLIC_DITTO_SIM_CONFIG is not set; build with the simulator plugin");
@@ -198,7 +203,7 @@ async function control(req: Request, url: URL): Promise<Response> {
       // Navigation form, for recorders: /__ditto_sim/scenario?name=empty&to=/invoices
       const cookie = newWorldCookie(url.searchParams.get("name") ?? "");
       const to = url.searchParams.get("to") ?? "/";
-      const res = new Response(null, { status: 303, headers: { location: to.startsWith("/") ? to : "/" } });
+      const res = new Response(null, { status: 303, headers: { location: safeRedirectPath(to) } });
       return withCookies(res, cookie);
     }
     case "POST scenario": {
