@@ -1,0 +1,14 @@
+{
+  "app": [
+    "ai-reminders",
+    "bulk-invoicing",
+    "revenue-dashboard"
+  ],
+  "simulator": [
+    "ai-reminders",
+    "bulk-invoicing",
+    "revenue-dashboard"
+  ],
+  "missing": [],
+  "extra": []
+}

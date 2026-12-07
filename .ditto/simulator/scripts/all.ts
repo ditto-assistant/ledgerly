@@ -2,7 +2,7 @@
 import { execFileSync } from "node:child_process";
 import { SIM_DIR, writeReport } from "./lib";
 
-const gates = ["detect", "surface", "fixtures", "pii", "build", "coverage", "determinism", "prod-clean"];
+const gates = ["detect", "surface", "fixtures", "flags", "streams", "pii", "build", "coverage", "determinism", "prod-clean"];
 const results: Record<string, { ok: boolean; seconds: number }> = {};
 let failed = false;
 for (const g of gates) {

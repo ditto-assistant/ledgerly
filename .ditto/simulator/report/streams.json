@@ -1,0 +1,34 @@
+{
+  "events": [
+    {
+      "type": "payment.received",
+      "consumedBy": [
+        "apps/web/src/lib/api/client.ts:182",
+        "apps/web/src/lib/api/client.ts:187"
+      ],
+      "via": [
+        "emit (.ditto/simulator/next/host.ts:29)",
+        "stream (.ditto/simulator/streams/payments-live.json)"
+      ],
+      "published": [
+        ".ditto/simulator/world/index.ts:492"
+      ]
+    },
+    {
+      "type": "ready",
+      "consumedBy": [
+        "apps/web/src/lib/api/client.ts:184"
+      ],
+      "via": [
+        "route frame (.ditto/simulator/routes/events.ts:25)"
+      ],
+      "published": []
+    }
+  ],
+  "emitPaths": [
+    "payment.received"
+  ],
+  "streams": [
+    "payment.received"
+  ]
+}
