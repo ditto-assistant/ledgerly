@@ -1,0 +1,51 @@
+# Ditto configuration for Ledgerly.
+#
+# [simulator] describes the deterministic app simulator that Ditto Code
+# generates under .ditto/simulator/ (run .ditto/workflows/simulator-bootstrap.toml).
+# The recorder, the video agent and the Ditto Simulator check read it.
+#
+# Note: [simulator] is a schema extension that the heyditto CLI does not
+# validate yet. Until the CLI learns it, `heyditto repo validate` reports it
+# as an unknown table; `heyditto workflows apply` is unaffected.
+
+[simulator]
+version = 1
+# Next.js App Router with server components: backend calls happen on the
+# Next.js server and in the browser, so the simulator serves both in-process.
+kind = "web-ssr"
+build = "pnpm --filter @ledgerly/web sim:build"
+serve = "pnpm --filter @ledgerly/web sim:start --port {port}"
+ready = "/__ditto_sim/health"
+viewport = { width = 1600, height = 900 }
+seams = "simulator/seams.json"
+flags = { source = "apps/web/src/lib/flags/registry.ts", export = "FLAGS", payload = "apps/web/flags/features.json" }
+fixtures_schema = "zod:packages/contract/src/index.ts"
+openapi = "packages/contract/openapi.json"
+scenarios = ["default", "empty", "new-user", "large-account"]
+
+[simulator.determinism]
+clock = "2026-03-10T09:30:00-05:00"
+timezone = "America/Chicago"
+locale = "en-US"
+seed = 118
+# Ledgerly uses the system UI font stack; the recorder pins one browser build.
+fonts = "system"
+
+[simulator.policy]
+network = "deny"
+allow_hosts = []
+fixture_pii = "fictional-only"
+fictional_domains = ["fernhollow.example.com"]
+
+[simulator.gates]
+detect = "pnpm --filter @ledgerly/simulator gate:detect"
+surface = "pnpm --filter @ledgerly/simulator gate:surface"
+fixtures = "pnpm --filter @ledgerly/simulator gate:fixtures"
+pii = "pnpm --filter @ledgerly/simulator gate:pii"
+build = "pnpm --filter @ledgerly/web sim:build"
+coverage = "pnpm --filter @ledgerly/simulator gate:coverage"
+determinism = "pnpm --filter @ledgerly/simulator gate:determinism"
+prod-clean = "pnpm --filter @ledgerly/simulator gate:prod-clean"
+
+[policy.repair]
+max_attempts = 3
