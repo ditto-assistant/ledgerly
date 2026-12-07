@@ -1,0 +1,5 @@
+{
+  "description": "The same studio owner with no clients and no invoices, to show every empty state.",
+  "extends": "default",
+  "data": "none"
+}

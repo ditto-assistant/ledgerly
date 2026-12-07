@@ -1,0 +1,10 @@
+{
+  "$comment": "Operations the simulator does not serve, each with the reason. This list may only shrink.",
+  "operations": [
+    {
+      "method": "POST",
+      "path": "/api/webhooks/stripe",
+      "reason": "Inbound webhook from Stripe to the API; the web app never calls it. The simulated checkout plays its part (routes/payments.ts, checkout complete), so the paid state and the live event still happen."
+    }
+  ]
+}

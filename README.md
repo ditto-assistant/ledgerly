@@ -11,9 +11,12 @@ is a server-rendered Next.js app with a separate API, real auth, feature flags,
 two kinds of server-sent events, a streamed LLM response, third-party payments
 and webhooks, time-dependent UI and randomness.
 
-> **This repo intentionally ships no simulator.** Ditto Code will add one under
-> `.ditto/` (`.ditto/config.toml` and `.ditto/simulator/`). Please don't add
-> mocks, MSW handlers or fixture backends by hand.
+> **The simulator lives in `.ditto/simulator/`.** Ditto Code generated it with
+> the `simulator-bootstrap` workflow (`.ditto/workflows/`) and keeps it in
+> sync. Run it with `pnpm --filter @ledgerly/web sim:build` and
+> `pnpm --filter @ledgerly/web sim:start --port 3100`; see
+> [SIMULATOR.md](.ditto/simulator/SIMULATOR.md). Please don't add mocks, MSW
+> handlers or fixture backends anywhere else.
 
 Every company, person and email address in this repo is invented. Emails use
 the reserved `example.com` / `example.org` domains. There are no secrets in

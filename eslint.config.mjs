@@ -11,6 +11,7 @@ export default tseslint.config(
     ignores: [
       "**/node_modules/**",
       "**/.next/**",
+      "**/.next-sim/**",
       "**/dist/**",
       "**/next-env.d.ts",
       "packages/contract/src/generated/**",
@@ -38,8 +39,14 @@ export default tseslint.config(
     rules: { "no-restricted-globals": "off" },
   },
   {
-    files: ["apps/api/**/*.ts", "packages/**/*.ts", "*.mjs", "apps/web/*.{ts,mjs}"],
+    files: ["apps/api/**/*.ts", "packages/**/*.ts", "*.mjs", "apps/web/*.{ts,mjs}", ".ditto/simulator/**/*.{ts,cjs}"],
     languageOptions: { globals: globals.node },
+  },
+  {
+    // The simulator's net guard is preloaded with `node --require`.
+    files: [".ditto/simulator/**/*.cjs"],
+    languageOptions: { sourceType: "commonjs" },
+    rules: { "@typescript-eslint/no-require-imports": "off" },
   },
   {
     rules: {

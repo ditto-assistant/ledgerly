@@ -1,0 +1,16 @@
+{
+  "description": "A brand-new account outside the beta audience, with nothing configured yet. Flags evaluate exactly as they would for this user, so the revenue dashboard is hidden.",
+  "user": {
+    "name": "Theo Marchbank",
+    "email": "theo@saltgrass-design.example.org",
+    "password": "simulator-demo",
+    "createdDaysAgo": 0
+  },
+  "data": "none",
+  "integrations": {
+    "stripe": { "configured": false },
+    "slack": { "configured": false },
+    "llm": { "provider": "template", "model": null }
+  },
+  "flags": {}
+}

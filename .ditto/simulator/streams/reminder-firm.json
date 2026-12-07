@@ -1,0 +1,16 @@
+{
+  "$comment": "Scripted LLM reply for POST /api/invoices/{id}/reminders/draft (tone firm).",
+  "cadence": { "firstTokenMs": 450, "tokenMs": 38, "jitterMs": 34 },
+  "lines": [
+    "Subject: Overdue: invoice {{invoiceNumber}} ({{amount}})",
+    "",
+    "{{greeting}}",
+    "",
+    "Invoice {{invoiceNumber}} for {{amount}} was due on {{dueDateLong}} and is now {{daysOverdueText}} overdue.",
+    "",
+    "Please arrange payment within the next 7 days, or reply to let me know when we can expect it. The payment link on the invoice takes card payments.",
+    "",
+    "Regards,",
+    "{{senderName}}"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$comment": "Fictional clients. Emails use reserved example domains; colors come from AVATAR_COLORS.",
+  "clients": [
+    { "key": "tidewater", "name": "Tidewater Ceramics", "contactName": "Juniper Hale", "email": "accounts@tidewater-ceramics.example.org", "avatarColor": "#0F766E", "createdDaysAgo": 210 },
+    { "key": "brambleworth", "name": "Brambleworth Cycles", "contactName": "Anders Vale", "email": "billing@brambleworth.example.com", "avatarColor": "#B45309", "createdDaysAgo": 205 },
+    { "key": "larkspur", "name": "Larkspur Dental Group", "contactName": "Nadia Ferreira-Holt", "email": "ap@larkspur-dental.example.com", "avatarColor": "#1D4ED8", "createdDaysAgo": 196 },
+    { "key": "orchard", "name": "Orchard Row Bakehouse", "contactName": "Calla Pemberton", "email": "hello@orchardrow.example.org", "avatarColor": "#BE185D", "createdDaysAgo": 180 },
+    { "key": "kestrel", "name": "Kestrel Field Outfitters", "contactName": "Rafe Amari", "email": "finance@kestrelfield.example.com", "avatarColor": "#4D7C0F", "createdDaysAgo": 170 },
+    { "key": "pinecrest", "name": "Friends of Pinecrest Library", "contactName": "Odile Banks", "email": "treasurer@pinecrest-friends.example.org", "avatarColor": "#7C3AED", "createdDaysAgo": 150 },
+    { "key": "quayside", "name": "Quayside Ferments", "contactName": null, "email": "orders@quayside-ferments.example.com", "avatarColor": "#C2410C", "createdDaysAgo": 120 },
+    { "key": "meridian", "name": "Meridian Loop Coworking", "contactName": "Soren Whitcombe", "email": "accounts@meridianloop.example.com", "avatarColor": "#0369A1", "createdDaysAgo": 110 }
+  ]
+}
