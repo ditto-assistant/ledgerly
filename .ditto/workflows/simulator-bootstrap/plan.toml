@@ -52,7 +52,7 @@ id = "seams"
 name = "Plan seams"
 kind = "agentic"
 prompt = "prompts/03-plan-seams.md"
-output = ".ditto/simulator/seams.json"
+output = ".ditto/simulator/seams.json, the [simulator] build/serve package scripts"
 
 [[steps]]
 id = "world"
