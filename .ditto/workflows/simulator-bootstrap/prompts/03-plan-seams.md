@@ -30,6 +30,17 @@ How to choose:
    workers, payments SDKs and chat widgets: replace with no-ops that record
    calls.
 
+## Wire the simulator build
+
+`.ditto/config.toml` `[simulator]` names the commands the gates, the recorder
+and Ditto Desktop run: `build` and `serve` (`serve` takes `{port}`). Make them
+real in this step. Add the package scripts they invoke (for example
+`sim:build` and `sim:start` in the web app's `package.json`). Each script
+turns on simulator mode, applies `seams.json`, builds into a separate output
+directory, and serves that build on the given port. Never change the normal
+`build`, `start` or `dev` scripts. If `config.toml` names a command that
+doesn't fit the repo, fix `config.toml` in this step too, so the two agree.
+
 Every replacement must keep the replaced module's exports and types, and must
 be resolvable only in the simulator build mode. Prefer fewer seams. For each
 seam, say in `reason` why a narrower one would not work.
