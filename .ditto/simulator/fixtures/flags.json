@@ -1,0 +1,8 @@
+{
+  "$comment": "The simulator's flag fixture: every flag in the app registry (apps/web/src/lib/flags/registry.ts) with the value each scenario renders it at, from the real GrowthBook evaluation for that scenario's user plus the scenario's own `flags` overrides. gate:flags fails when these keys and the registry's differ, so a new flag must be added here, with a value for every scenario, before the simulator can claim to cover it.",
+  "flags": {
+    "revenue-dashboard": { "default": true, "empty": true, "new-user": false, "large-account": true },
+    "ai-reminders": { "default": true, "empty": true, "new-user": true, "large-account": true },
+    "bulk-invoicing": { "default": true, "empty": true, "new-user": true, "large-account": true }
+  }
+}

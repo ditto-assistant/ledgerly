@@ -73,7 +73,7 @@ output = ".ditto/simulator/routes/, .ditto/simulator/streams/"
 id = "probe"
 name = "Build and probe"
 kind = "script"
-gates = ["build", "coverage", "determinism", "pii", "prod-clean"]
+gates = ["flags", "streams", "build", "coverage", "determinism", "pii", "prod-clean"]
 output = ".ditto/simulator/report/"
 contract = """
 build: the [simulator] build command. coverage: every surface operation is
@@ -82,14 +82,20 @@ runtime crawl of every route and scenario records zero unhandled requests and
 zero requests outside [simulator.policy] allow_hosts. determinism: render
 every route twice in fresh browser contexts and compare a DOM hash and a
 perceptual screenshot hash. pii: the fixture lint (RUNBOOK.md). prod-clean:
-the production build contains no simulator code."""
+the production build contains no simulator code. flags: the flag keys of the
+registry and payload named in [simulator] flags equal the keys the simulator
+knows (fixtures/flags.json, scenario flags, setFlags calls); report missing
+and extra keys. streams: every server event the app consumes (SSE `event:`
+names and the event types the events client hands to handlers, read with the
+TypeScript compiler API) has a scripted stream with that `event` or an
+`emit` path that publishes it. RUNBOOK.md has the details."""
 
 [[steps]]
 id = "repair"
 name = "Repair loop"
 kind = "agentic"
 prompt = "prompts/07-repair.md"
-gates = ["build", "coverage", "determinism", "pii", "prod-clean"]
+gates = ["flags", "streams", "build", "coverage", "determinism", "pii", "prod-clean"]
 
 [[steps]]
 id = "pr"

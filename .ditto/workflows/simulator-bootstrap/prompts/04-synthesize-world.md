@@ -33,6 +33,12 @@ At least these four, each a JSON file `{extends?, patch?, flags?, now?, user?}`:
 
 Scenarios set flags only for keys in the real registry.
 
+Write `fixtures/flags.json`: `{"flags": {"<key>": {"<scenario>": true|false}}}`
+with every registry flag and the value each scenario renders it at (the real
+evaluation for that scenario's user, plus the scenario's own `flags`). The
+`flags` gate fails when its keys and the registry's differ, so a flag the app
+adds later must be added here too.
+
 ## Validate
 
 Run the `fixtures` gate. It parses every fixture and every scenario through

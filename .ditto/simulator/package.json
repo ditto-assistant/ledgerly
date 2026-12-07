@@ -17,6 +17,8 @@
     "gate:surface": "tsx scripts/surface.ts",
     "gate:fixtures": "tsx scripts/fixtures.ts",
     "gate:pii": "tsx scripts/pii.ts",
+    "gate:flags": "tsx scripts/flags.ts",
+    "gate:streams": "tsx scripts/streams.ts",
     "gate:coverage": "tsx scripts/coverage.ts",
     "gate:determinism": "tsx scripts/determinism.ts",
     "gate:prod-clean": "tsx scripts/prod-clean.ts",

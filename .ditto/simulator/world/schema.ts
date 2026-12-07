@@ -92,5 +92,7 @@ export const ReminderStreamFile = z.object({
 
 export const PaymentsStreamFile = z.object({
   $comment: z.string().optional(),
+  /** The server event each frame publishes (gate:streams reads it). */
+  event: z.literal("payment.received"),
   frames: z.array(z.object({ afterMs: z.number().nonnegative(), invoice: Key, method: PaymentMethod })),
 });

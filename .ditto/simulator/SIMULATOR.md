@@ -79,6 +79,8 @@ pnpm --filter @ledgerly/simulator gate:all   # every gate, writes report/gates.j
 |---|---|
 | `gate:detect`, `gate:surface` | Describe the stack and list every operation that reaches the API seam (`report/surface.json`). |
 | `gate:fixtures` | Every fixture, scenario and stream parses, and every world answers every read with values that pass `@ledgerly/contract`. |
+| `gate:flags` | The flag keys of the app registry (`[simulator] flags.source`/`export`) and payload equal the keys the simulator knows: `fixtures/flags.json` (each flag's value in every scenario), scenario `flags` and `setFlags()` calls. Reports missing and extra keys (`report/flags.json`). |
+| `gate:streams` | Every server event the app consumes (EventSource `event:` names and the `type`s the events client hands to handlers, read with the TypeScript compiler) has a scripted stream (`streams/*.json` with `"event"`) or an `emit()` path that publishes it (`report/streams.json`). |
 | `gate:pii` | Fictional data only:<br>• emails and URLs on `example.*` or `fernhollow.example.com`;<br>• 555-01xx phone numbers;<br>• test cards;<br>• no key-like strings;<br>• no contributor names. |
 | `gate:coverage` | Every surface operation is backed or allow-listed. It also crawls every route in every scenario and drives the real flows, with no unhandled request, no blocked browser request and no outbound server connection (`report/coverage.md`). |
 | `gate:determinism` | Renders every route twice in fresh contexts and compares a DOM hash and a dHash of the screenshot (`report/screenshots/`). |
