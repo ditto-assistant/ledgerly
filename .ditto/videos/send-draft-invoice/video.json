@@ -7,7 +7,7 @@
     "voiceId": "af_heart"
   },
   "vo": {
-    "send_draft": "Drafts wait in Ledgerly until you're ready. Open the draft and send it with one click."
+    "send_draft": "Drafts wait in Ledgerly until you're ready. Open the draft, then choose Email to client from Actions."
   },
   "scenes": [
     {

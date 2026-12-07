@@ -27,7 +27,15 @@ export const steps = [
   {
     "click": {
       "role": "button",
-      "name": "Send invoice",
+      "name": "Actions",
+      "exact": true
+    },
+    "ms": 450
+  },
+  {
+    "click": {
+      "role": "menuitem",
+      "name": "Email to client",
       "exact": true
     },
     "ms": 700
@@ -46,7 +54,8 @@ export default async function scene({ s, page, lib }: { s: any; page: any; lib: 
   await s.hold(700)
   await s.click(page.getByRole("link", {"name":"INV-2603-2WQW"}).first(), 700)
   await s.hold(900)
-  await s.click(page.getByRole("button", {"name":"Send invoice","exact":true}).first(), 700)
+  await s.click(page.getByRole("button", {"name":"Actions","exact":true}).first(), 450)
+  await s.click(page.getByRole("menuitem", {"name":"Email to client","exact":true}).first(), 700)
   s.ev("success")
   await s.hold(1200)
 }

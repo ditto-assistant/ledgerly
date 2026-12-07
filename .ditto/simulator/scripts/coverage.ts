@@ -167,7 +167,8 @@ try {
 
   await flow("send a draft, record a manual payment", "default", "/invoices?status=draft", async (page) => {
     await page.locator("tbody a").first().click();
-    await page.getByRole("button", { name: "Send invoice" }).click();
+    await page.getByRole("button", { name: "Actions", exact: true }).click();
+    await page.getByRole("menuitem", { name: "Email to client", exact: true }).click();
     await expect(page.getByRole("button", { name: "Record manual payment" })).toBeVisible();
     await page.getByRole("button", { name: "Record manual payment" }).click();
     await expect(page.getByRole("status").filter({ hasText: "Payment received" })).toBeVisible({ timeout: 10_000 });

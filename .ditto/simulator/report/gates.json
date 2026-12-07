@@ -1,34 +1,30 @@
 {
-  "detect": {
-    "ok": true,
-    "seconds": 1
-  },
   "surface": {
     "ok": true,
-    "seconds": 1
+    "seconds": 0.53
   },
   "fixtures": {
     "ok": true,
-    "seconds": 1
+    "seconds": 0.61
   },
   "pii": {
     "ok": true,
-    "seconds": 1
+    "seconds": 0.6
   },
   "build": {
     "ok": true,
-    "seconds": 2
+    "seconds": 1.99
   },
   "coverage": {
     "ok": true,
-    "seconds": 16
+    "seconds": 15.5
   },
   "determinism": {
     "ok": true,
-    "seconds": 25
+    "seconds": 20.73
   },
   "prod-clean": {
     "ok": true,
-    "seconds": 3
+    "seconds": 2.1
   }
 }
