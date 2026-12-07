@@ -37,7 +37,7 @@ try {
     await page.goto(`${base}/invoices/${await idOf(page, "i16")}`);
     await settle(page);
     await page.getByRole("button", { name: "Pay with Stripe Checkout" }).click();
-    await page.waitForURL(/__ditto_sim\/checkout\//);
+    await page.waitForURL(/__ditto_sim\/render\/stripe-checkout/);
     await shot(page, "checkout");
     await page.getByRole("button", { name: /^Pay / }).click();
     await page.waitForURL(/checkout=success/);

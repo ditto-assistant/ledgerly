@@ -65,7 +65,7 @@ invoices and payments last until the scenario is loaded again.
 | World | `world/`: fixtures plus a scenario make one world. The operations mirror `apps/api/src/services/invoices.ts`. Invoice numbers, money and month helpers are imported from the API itself. |
 | Routes | `routes/`: one handler per operation. Each links to what it mirrors (`mirrors:`), and every response is parsed with the `@ledgerly/contract` schema. A route that is not handled answers 501 and is recorded (closed world). |
 | Streams | `streams/reminder-*.json`: the scripted AI reminder, with a word-by-word seeded cadence. `streams/payments-live.json`: scripted live payments. |
-| Checkout | `Pay with Stripe Checkout` goes to a plainly labelled simulator stand-in page. It uses no third-party branding. Its Pay button plays the Stripe webhook: the invoice is paid about 1.5 s later and the live event fires. |
+| Checkout | `Pay with Stripe Checkout` goes to the render library's hosted-checkout page (`/__ditto_sim/render/stripe-checkout`, vendored in `renders/`): fictional data, neutral styling with no third-party branding, and an "Illustration" label. Its Pay button plays the Stripe webhook: the invoice is paid about 1.5 s later and the live event fires. |
 | Determinism | `Date` runs on the simulator clock in both the server and the browser. `Math.random` and `crypto.randomUUID` are seeded (seed 118). Timezone and locale are pinned by the recorder. |
 | Runtime | `runtime/` is vendored from `@heyditto/sim-runtime` (see `runtime/README.md`). |
 
