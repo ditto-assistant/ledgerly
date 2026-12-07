@@ -48,8 +48,10 @@ interface DittoSim {
   runtime/                   vendored, never generated
   routes/<area>.ts           handlers over world state, each with a `// mirrors:` link
   fixtures/<entity>.json     the one fictional dataset
+  fixtures/flags.json        every registry flag with its value in each scenario
   scenarios/<name>.json      {extends?, patch?, flags?, now?, user?}
-  streams/<name>.json        scripted SSE / LLM token timelines
+  streams/<name>.json        scripted SSE / LLM token timelines; `"event"` names
+                             the server event a stream publishes
   coverage-allowlist.json    unbacked operations with a reason; only ever shrinks
   scripts/                   the gate commands, when the repo had none
   report/                    gate output, screenshots, coverage table
@@ -119,7 +121,26 @@ It fails on:
 - **pii**: the fixture lint.
 - **prod-clean**: build production; no output file may contain the
   simulator's markers (`__dittoSim`, `.ditto/simulator`).
+- **flags**: flag drift. The set of flag keys in the app's registry (the
+  `[simulator] flags` `source` export, read with the TypeScript compiler API,
+  and the `payload` file) must equal the set the simulator knows: the keys of
+  `fixtures/flags.json` (each flag's value in every scenario), every scenario's
+  `flags`, and every `setFlags({...})` the simulator calls. Report each
+  missing key (an app flag the simulator does not know) and each extra key (a
+  flag the app dropped) with the file it came from. Write `report/flags.json`.
+- **streams**: stream coverage. With the TypeScript compiler API and the app's
+  own tsconfig, extract every server event the app consumes: each
+  `EventSource` `addEventListener` name (resolved through the type checker, so
+  a loop over a tuple of event types yields each type), `message` for
+  `onmessage`, and the `type` discriminants of the event the events client
+  hands to its handler callbacks. Each needs a scripted stream
+  (`streams/<name>.json` with `"event": "<type>"`) or an `emit` path
+  (`event === "<type>"` in the control API's `emit`) whose code publishes an
+  event of that type. A protocol frame the simulator's route always sends with
+  a literal name (`ready`) counts as covered. A stream for a type the app no
+  longer consumes is stale. Write `report/streams.json`.
 
+Run `flags` and `streams` before `build`: they are static and fail fast.
 Write every gate's result to `report/gates.json`.
 
 ## Step 7: repair loop

@@ -28,7 +28,10 @@ Rules:
   output. Server pushes that happen as a result of an action (a payment
   creates a "payment received" event) are emitted by the handler. The control
   API's `emit(event, payload)` pushes the same events on demand and applies
-  their side effects to the world.
+  their side effects to the world. Every server event type the app consumes
+  needs an `emit` branch (`event === "<type>"`) that publishes it, or a
+  stream file whose top-level `"event"` names it; the `streams` gate checks
+  this against the app's EventSource listeners and handler types.
 - Third-party redirects (checkout pages, OAuth) stay inside the simulator:
   return a URL to a simulator page that renders a clearly fictional stand-in,
   or allow-list the operation with a reason.
