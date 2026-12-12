@@ -41,6 +41,21 @@ test("create and send an invoice, then get paid with a live toast", async ({ pag
   await expect(header.getByText("Paid", { exact: true }).first()).toBeVisible();
 });
 
+test("save a draft, then send it from the Actions menu", async ({ page }) => {
+  await signIn(page);
+  await page.getByRole("link", { name: "New invoice" }).click();
+  await page.getByLabel("Client").selectOption({ label: "Bluefin Robotics" });
+  await page.getByLabel("Description 1").fill("Trade show booth graphics");
+  await page.getByLabel("Unit price 1").fill("1800");
+  await page.getByRole("button", { name: "Save draft" }).click();
+
+  const header = page.locator("main header");
+  await expect(header.getByText("Draft", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Actions" }).click();
+  await page.getByRole("menuitem", { name: "Email to client" }).click();
+  await expect(header.getByText("Sent", { exact: true })).toBeVisible();
+});
+
 test("stream an AI reminder for an overdue invoice and send it", async ({ page }) => {
   await signIn(page);
   await page.getByRole("link", { name: "Overdue", exact: true }).click();
