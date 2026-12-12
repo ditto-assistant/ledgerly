@@ -51,3 +51,10 @@ prod-clean = "pnpm --filter @ledgerly/simulator gate:prod-clean"
 
 [policy.repair]
 max_attempts = 3
+
+[pentest]
+enabled = true
+mode = "local_sandbox"
+scaffold_pr = true
+scaffold_dir = ".ditto/faultmark"
+stubs = ["stripe", "oauth", "webhook", "postgres"]
