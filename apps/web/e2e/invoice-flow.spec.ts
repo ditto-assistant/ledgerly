@@ -69,3 +69,12 @@ test("revenue dashboard is visible to the beta account", async ({ page }) => {
   await page.getByRole("link", { name: /Revenue/ }).click();
   await expect(page.getByRole("img", { name: "Invoiced and paid revenue by month" })).toBeVisible();
 });
+
+test("client statement shows open invoices", async ({ page }) => {
+  await signIn(page);
+  await page.getByRole("link", { name: "Clients" }).click();
+  await page.getByRole("link", { name: /Northgate Climbing Gym/ }).click();
+  await expect(page.getByRole("heading", { name: "Northgate Climbing Gym" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Open invoices/ })).toBeVisible();
+  await expect(page.getByText(/Overdue by \d+ days/).first()).toBeVisible();
+});

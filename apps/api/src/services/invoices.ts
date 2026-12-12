@@ -2,6 +2,7 @@ import type {
   BulkInvoiceInput,
   BulkInvoiceResult,
   Client,
+  ClientStatement,
   CreateInvoiceInput,
   Invoice,
   InvoiceList,
@@ -319,7 +320,33 @@ export function invoiceService(deps: ServiceDeps) {
     };
   }
 
-  return { list, get, create, send, bulkCreate, recordPayment, revenue };
+  async function statement(ownerId: string, clientId: string): Promise<ClientStatement> {
+    const client = await ownedClient(db, ownerId, clientId);
+    const today = isoDate(now());
+    const rows = await db
+      .select()
+      .from(invoices)
+      .where(and(eq(invoices.ownerId, ownerId), eq(invoices.clientId, clientId), ne(invoices.status, "void")))
+      .orderBy(asc(invoices.dueDate));
+    const [last] = await db
+      .select({ at: sql<Date | null>`max(${payments.receivedAt})` })
+      .from(payments)
+      .innerJoin(invoices, eq(invoices.id, payments.invoiceId))
+      .where(eq(invoices.clientId, clientId));
+    const open = rows.filter((r) => r.status === "sent");
+    const sum = (rs: InvoiceRow[]) => rs.reduce((s, r) => s + r.totalCents, 0);
+    return {
+      client: toClient(client),
+      openInvoices: open.map((r) => toSummary(r, client)),
+      outstandingCents: sum(open),
+      overdueCents: sum(open.filter((r) => r.dueDate < today)),
+      paidCents: sum(rows.filter((r) => r.status === "paid")),
+      invoiceCount: rows.length,
+      lastPaymentAt: last?.at ? new Date(last.at).toISOString() : null,
+    };
+  }
+
+  return { list, get, create, send, bulkCreate, recordPayment, revenue, statement };
 }
 
 export type InvoiceService = ReturnType<typeof invoiceService>;

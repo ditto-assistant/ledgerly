@@ -125,6 +125,19 @@ export const CreateInvoiceInput = z
   .meta({ id: "CreateInvoiceInput" });
 export type CreateInvoiceInput = z.input<typeof CreateInvoiceInput>;
 
+export const ClientStatement = z
+  .object({
+    client: Client,
+    openInvoices: z.array(InvoiceSummary),
+    outstandingCents: Cents,
+    overdueCents: Cents,
+    paidCents: Cents,
+    invoiceCount: z.number().int().nonnegative(),
+    lastPaymentAt: IsoDateTime.nullable(),
+  })
+  .meta({ id: "ClientStatement" });
+export type ClientStatement = z.infer<typeof ClientStatement>;
+
 // --- Bulk invoicing ------------------------------------------------------------
 
 export const BulkInvoiceRow = z.object({
