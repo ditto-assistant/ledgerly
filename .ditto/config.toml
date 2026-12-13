@@ -56,5 +56,5 @@ max_attempts = 3
 enabled = true
 mode = "local_sandbox"
 scaffold_pr = true
-scaffold_dir = ".ditto/faultmark"
+scaffold_dir = ".ditto/scaffolds"
 stubs = ["stripe", "oauth", "webhook", "postgres"]
