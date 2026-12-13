@@ -1,0 +1,7 @@
+1
+00:00:00,300 --> 00:00:02,000
+Drafts wait in Ledgerly until you're ready.
+
+2
+00:00:02,000 --> 00:00:04,200
+Open the draft and send it with one click.
