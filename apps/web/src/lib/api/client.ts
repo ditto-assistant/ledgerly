@@ -13,6 +13,7 @@ import {
   CheckoutResult,
   Client,
   ClientList,
+  ClientStatement,
   Integrations,
   Invoice,
   InvoiceList,
@@ -134,6 +135,8 @@ export function createLedgerlyApi(transport: Transport) {
     clients: {
       list: async () => unwrap(ClientList, await http.GET("/api/clients")).clients,
       create: async (body: CreateClientInput) => unwrap(Client, await http.POST("/api/clients", { body })),
+      statement: async (id: string) =>
+        unwrap(ClientStatement, await http.GET("/api/clients/{id}/statement", { params: { path: { id } } })),
     },
 
     invoices: {

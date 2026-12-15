@@ -20,6 +20,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/clients/{id}/statement": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Account statement for one client: open invoices, outstanding and paid totals, last payment. */
+        get: operations["getClientStatement"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/invoices": {
         parameters: {
             query?: never;
@@ -251,16 +268,18 @@ export interface components {
             email: string;
             avatarColor: string;
         };
-        InvoiceList: {
-            invoices: components["schemas"]["InvoiceSummary"][];
-            totals: {
-                /** @description Amount in minor units (cents) */
-                outstandingCents: number;
-                /** @description Amount in minor units (cents) */
-                overdueCents: number;
-                /** @description Amount in minor units (cents) */
-                paidLast30DaysCents: number;
-            };
+        ClientStatement: {
+            client: components["schemas"]["Client"];
+            openInvoices: components["schemas"]["InvoiceSummary"][];
+            /** @description Amount in minor units (cents) */
+            outstandingCents: number;
+            /** @description Amount in minor units (cents) */
+            overdueCents: number;
+            /** @description Amount in minor units (cents) */
+            paidCents: number;
+            invoiceCount: number;
+            /** Format: date-time */
+            lastPaymentAt: string | null;
         };
         InvoiceSummary: {
             /** Format: uuid */
@@ -298,6 +317,17 @@ export interface components {
             /** Format: email */
             email: string;
             avatarColor: string;
+        };
+        InvoiceList: {
+            invoices: components["schemas"]["InvoiceSummary"][];
+            totals: {
+                /** @description Amount in minor units (cents) */
+                outstandingCents: number;
+                /** @description Amount in minor units (cents) */
+                overdueCents: number;
+                /** @description Amount in minor units (cents) */
+                paidLast30DaysCents: number;
+            };
         };
         Invoice: {
             /** Format: uuid */
@@ -526,6 +556,46 @@ export interface operations {
             };
             /** @description Not signed in */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    getClientStatement: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The statement */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientStatement"];
+                };
+            };
+            /** @description Not signed in */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
