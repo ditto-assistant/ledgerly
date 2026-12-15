@@ -53,7 +53,7 @@ export default async function InvoicePage({
           </div>
         </div>
         <div className="text-right">
-          <p className="text-3xl font-semibold tabular-nums">{formatCents(invoice.totalCents, invoice.currency)}</p>
+          <p className="text-3xl font-semibold tabular-nums">{formatCents(invoice.amountDueCents, invoice.currency)}</p>
           <DueLabel status={invoice.status} dueDate={invoice.dueDate} />
         </div>
       </header>
@@ -84,7 +84,7 @@ export default async function InvoicePage({
             <tfoot>
               <tr className="border-t border-stone-200">
                 <td colSpan={3} className="px-4 py-3 text-right font-medium">Total</td>
-                <td className="px-4 py-3 text-right font-semibold tabular-nums">{formatCents(invoice.totalCents, invoice.currency)}</td>
+                <td className="px-4 py-3 text-right font-semibold tabular-nums">{formatCents(invoice.amountDueCents, invoice.currency)}</td>
               </tr>
             </tfoot>
           </table>

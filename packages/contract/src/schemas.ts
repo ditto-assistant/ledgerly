@@ -80,7 +80,7 @@ export const InvoiceSummary = z
     currency: z.string().length(3),
     issueDate: IsoDate,
     dueDate: IsoDate,
-    totalCents: Cents,
+    amountDueCents: Cents.meta({ description: "Amount due on the invoice, in cents (the sum of its line items)" }),
     sentAt: IsoDateTime.nullable(),
     paidAt: IsoDateTime.nullable(),
     createdAt: IsoDateTime,

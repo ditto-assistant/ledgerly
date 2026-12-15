@@ -186,9 +186,9 @@
             "format": "date",
             "description": "Calendar date, YYYY-MM-DD"
           },
-          "totalCents": {
+          "amountDueCents": {
             "type": "integer",
-            "description": "Amount in minor units (cents)"
+            "description": "Amount due on the invoice, in cents (the sum of its line items)"
           },
           "sentAt": {
             "type": [
@@ -217,7 +217,7 @@
           "currency",
           "issueDate",
           "dueDate",
-          "totalCents",
+          "amountDueCents",
           "sentAt",
           "paidAt",
           "createdAt"
@@ -290,9 +290,9 @@
             "format": "date",
             "description": "Calendar date, YYYY-MM-DD"
           },
-          "totalCents": {
+          "amountDueCents": {
             "type": "integer",
-            "description": "Amount in minor units (cents)"
+            "description": "Amount due on the invoice, in cents (the sum of its line items)"
           },
           "sentAt": {
             "type": [
@@ -337,7 +337,7 @@
           "currency",
           "issueDate",
           "dueDate",
-          "totalCents",
+          "amountDueCents",
           "sentAt",
           "paidAt",
           "createdAt",

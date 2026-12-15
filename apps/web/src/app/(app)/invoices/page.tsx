@@ -95,7 +95,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
                   <td className="px-4 py-3 text-stone-600">{formatDate(inv.issueDate)}</td>
                   <td className="px-4 py-3"><DueLabel status={inv.status} dueDate={inv.dueDate} /></td>
                   <td className="px-4 py-3"><LiveStatusBadge status={inv.status} dueDate={inv.dueDate} /></td>
-                  <td className="px-4 py-3 text-right font-medium tabular-nums">{formatCents(inv.totalCents, inv.currency)}</td>
+                  <td className="px-4 py-3 text-right font-medium tabular-nums">{formatCents(inv.amountDueCents, inv.currency)}</td>
                 </tr>
               ))}
             </tbody>
