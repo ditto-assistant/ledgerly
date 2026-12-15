@@ -1703,6 +1703,43 @@
                         "method",
                         "receivedAt"
                       ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "invoice.sent"
+                          ]
+                        },
+                        "invoiceId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "invoiceNumber": {
+                          "type": "string"
+                        },
+                        "clientName": {
+                          "type": "string"
+                        },
+                        "amountCents": {
+                          "type": "integer",
+                          "description": "Amount in minor units (cents)"
+                        },
+                        "sentAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "type",
+                        "invoiceId",
+                        "invoiceNumber",
+                        "clientName",
+                        "amountCents",
+                        "sentAt"
+                      ]
                     }
                   ]
                 }

@@ -20,12 +20,22 @@ export const PaymentReceivedEvent = z.object({
 });
 export type PaymentReceivedEvent = z.infer<typeof PaymentReceivedEvent>;
 
-export const ServerEvent = z.discriminatedUnion("type", [PaymentReceivedEvent]);
+export const InvoiceSentEvent = z.object({
+  type: z.literal("invoice.sent"),
+  invoiceId: z.uuid(),
+  invoiceNumber: z.string(),
+  clientName: z.string(),
+  amountCents: Cents,
+  sentAt: IsoDateTime,
+});
+export type InvoiceSentEvent = z.infer<typeof InvoiceSentEvent>;
+
+export const ServerEvent = z.discriminatedUnion("type", [PaymentReceivedEvent, InvoiceSentEvent]);
 export type ServerEvent = z.infer<typeof ServerEvent>;
 export type ServerEventType = ServerEvent["type"];
 
 /** Every event type the events stream can emit. Keep in sync with ServerEvent. */
-export const SERVER_EVENT_TYPES = ["payment.received"] as const satisfies readonly ServerEventType[];
+export const SERVER_EVENT_TYPES = ["payment.received", "invoice.sent"] as const satisfies readonly ServerEventType[];
 
 export const ReminderDraftEvent = z.discriminatedUnion("type", [
   z.object({ type: z.literal("token"), text: z.string() }),

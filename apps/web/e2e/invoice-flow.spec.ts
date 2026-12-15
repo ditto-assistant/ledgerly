@@ -26,6 +26,7 @@ test("create and send an invoice, then get paid with a live toast", async ({ pag
   const header = page.locator("main header");
   await expect(header.getByText("Sent", { exact: true })).toBeVisible();
   await expect(header.getByText("Due in 30 days")).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Invoice sent" })).toContainText("to Copperline Bakery ($900.00)");
 
   // No Stripe keys in this environment: the app must say so plainly.
   await expect(page.getByText("Stripe not configured")).toBeVisible();
