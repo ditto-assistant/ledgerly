@@ -5,7 +5,9 @@
       "rules": [
         {
           "id": "beta-testers",
-          "condition": { "betaTester": true },
+          "condition": {
+            "betaTester": true
+          },
           "force": true
         }
       ]
@@ -15,6 +17,18 @@
     },
     "bulk-invoicing": {
       "defaultValue": true
+    },
+    "late-fees": {
+      "defaultValue": false,
+      "rules": [
+        {
+          "id": "beta-testers",
+          "condition": {
+            "betaTester": true
+          },
+          "force": true
+        }
+      ]
     }
   }
 }

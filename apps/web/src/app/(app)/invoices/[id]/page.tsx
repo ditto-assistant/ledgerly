@@ -10,6 +10,7 @@ import { evaluateFlags, flagAttributes } from "@/lib/flags/evaluate";
 import { formatCents, formatDate } from "@/lib/format";
 import { sendInvoiceAction } from "./actions";
 import { GetPaid } from "./get-paid";
+import { LateFee } from "./late-fee";
 import { ReminderDrafter } from "./reminder-drafter";
 
 export const metadata: Metadata = { title: "Invoice" };
@@ -105,6 +106,10 @@ export default async function InvoicePage({
               <p className="mb-3 text-sm text-stone-600">This invoice is a draft. Sending emails it to {invoice.client.email}.</p>
               <button className="btn-primary w-full">Send invoice</button>
             </form>
+          ) : null}
+
+          {invoice.status === "sent" && flags["late-fees"] ? (
+            <LateFee amountCents={invoice.totalCents} currency={invoice.currency} dueDate={invoice.dueDate} />
           ) : null}
 
           {invoice.status === "sent" ? <GetPaid invoiceId={invoice.id} stripeConfigured={integrations.stripe.configured} /> : null}
